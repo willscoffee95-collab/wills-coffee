@@ -18,7 +18,7 @@ window.WILLS_CONFIG = Object.freeze({
     Object.freeze({id:"bip", name:"BIP", code:"BIP", displayCode:"BIP", region:"Purwakarta", base:"https://script.google.com/macros/s/AKfycbyL-7yaV0fON4INVL__Q_KqjML1850a2pfNEjZX2iVOprVANypUaoiOl7TGsqvujb9W/exec"}),
     Object.freeze({id:"pwr", name:"Pawarengan", code:"PWR", displayCode:"PWR", region:"Cikampek", base:"https://script.google.com/macros/s/AKfycbzQO_eS2U1SA20t8xdDj29NNS8-qdRDMeO3DxjSEgaxnK3sWMNx0UaBEC9H5xY4uNqIgQ/exec"}),
     Object.freeze({id:"snpt", name:"Senopati", code:"SNPT", displayCode:"SNPT", region:"Cikampek", base:"https://script.google.com/macros/s/AKfycbwnYfWx4HZ-3svznbyW5EcVy7y6iS8ahLi_XbJjMCP6Xzrn0QNpUz_VCiAzE03WwecbyQ/exec"}),
-    Object.freeze({id:"cko", name:"Cikopo", code:"CKO", displayCode:"CKO", region:"Cikampek", base:"https://script.google.com/macros/s/AKfycbyli7yQTlouY-7UvvLWLfs724wA-Zw4h2oAa6MfXXOe7AyoGT1HEu4r5gODyVYZqEiB3Q/exec"}),
+    Object.freeze({id:"cko", name:"Cikopo", code:"CKO", displayCode:"CKO", region:"Purwakarta", base:"https://script.google.com/macros/s/AKfycbyli7yQTlouY-7UvvLWLfs724wA-Zw4h2oAa6MfXXOe7AyoGT1HEu4r5gODyVYZqEiB3Q/exec"}),
     Object.freeze({id:"ckbr", name:"Cikbar", code:"CKBR", displayCode:"CKBR", region:"Cikampek", base:"https://script.google.com/macros/s/AKfycbz2rF2Jsk_s8z1xh4sxFvdrS_CNzNXArhad-sGPAZo05nT4xbeFOlGrbQQ1JlNvDCz1/exec"})
   ]),
 
