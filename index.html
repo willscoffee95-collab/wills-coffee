@@ -642,7 +642,12 @@
     forgetCashierOutlet(id);
     if(frame===cached)frame=baseFrame;
   }
-  const centralRoute=section=>withParam(withParam(C.masterBase||C.ownerAllOutletUrl,'app','owner'),'section',section);
+  const centralRoute=section=>{
+    const base=section==='hr'?C.masterBase:(C.masterBase||C.ownerAllOutletUrl);
+    if(!base)return '';
+    const url=withParam(withParam(base,'app','owner'),'section',section);
+    return section==='hr'?withParam(url,'hrV2','1'):url;
+  };
   // Portal investor saja: paksa fetch baru setiap dibuka / di-refresh di dalam PWA.
   // Parameter ini bukan credential dan tidak mengubah endpoint Apps Script.
   let investorPortalRefreshSeq=0;
@@ -791,7 +796,7 @@
     return home(false);
   }
   function ownerAll(){if(!C.ownerAllOutletUrl){panel.insertAdjacentHTML('beforeend','<div class="note warn">Portal Owner All Outlet belum dihubungkan.</div>');return}openViewer(C.ownerAllOutletUrl,'Owner • All Outlet',C.outlets.length+' Outlet • Wills Coffee')}
-  function openCentral(section){const base=C.masterBase||C.ownerAllOutletUrl;if(!base){panel.insertAdjacentHTML('beforeend','<div class="note warn">URL Master Core belum diisi di config.js.</div>');return}openViewer(centralRoute(section),section==='finance'?'Finance Wills':'HR Wills',section==='finance'?'Finance Center • Semua Outlet':'HR Center • Semua Outlet')}
+  function openCentral(section){const base=section==='hr'?C.masterBase:(C.masterBase||C.ownerAllOutletUrl);if(!base){panel.insertAdjacentHTML('beforeend','<div class="note warn">URL Master Core belum diisi di config.js.</div>');return}openViewer(centralRoute(section),section==='finance'?'Finance Wills':'HR Wills',section==='finance'?'Finance Center • Semua Outlet':'HR Center • Semua Outlet')}
   function allOutlet(){if(!C.investor1AllOutletUrl){panel.insertAdjacentHTML('beforeend','<div class="note warn">Portal Laporan All Outlet belum dihubungkan.</div>');return}openViewer(C.investor1AllOutletUrl,'Investor 1 • All Outlet','8 outlet • Purwakarta & Cikampek')}
 
   panel.addEventListener('click',e=>{
