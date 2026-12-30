@@ -548,7 +548,17 @@
       .wills-ticker{overflow-x:auto;overscroll-behavior-x:contain}
     }
 
-  </style>
+  
+    /* Warehouse: baris lebar di bawah Kasir pada HP, sejajar kartu lain pada laptop */
+    @media(max-width:767px){
+      .role-grid .role-card[data-action="warehouse"]{grid-column:1/-1!important;min-height:0!important;display:grid!important;grid-template-columns:auto 1fr auto!important;grid-template-rows:auto auto!important;column-gap:14px!important;align-items:center!important}
+      .role-grid .role-card[data-action="warehouse"] .role-icon{grid-row:1/span 2!important;margin:0!important}
+      .role-grid .role-card[data-action="warehouse"] b{margin:0!important;align-self:end!important}
+      .role-grid .role-card[data-action="warehouse"] > span{margin:3px 0 0!important;align-self:start!important;max-width:none!important}
+      .role-grid .role-card[data-action="warehouse"]:after{position:static!important;grid-column:3!important;grid-row:1/span 2!important}
+    }
+    @media(min-width:768px){.role-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+</style>
 </head>
 <body>
 <div id="shell">
@@ -615,8 +625,30 @@
     cashierFrames.set(outlet.id,cached);
     return cached;
   }
+  // Warehouse memakai kerangka sendiri yang tidak dibuang saat kembali ke beranda,
+  // supaya isian tidak hilang dan tombol Kembali HP tidak membuka halaman kosong.
+  let warehouseFrame=null;
+  function warehouseFrameFor(){
+    if(warehouseFrame)return warehouseFrame;
+    warehouseFrame=document.createElement('iframe');
+    warehouseFrame.title='Warehouse Wills';
+    warehouseFrame.setAttribute('allow','clipboard-read; clipboard-write; fullscreen; autoplay');
+    warehouseFrame.hidden=true;
+    document.getElementById('frameWrap').appendChild(warehouseFrame);
+    warehouseFrame.addEventListener('load',()=>{if(frame===warehouseFrame)hideViewerLoading();});
+    return warehouseFrame;
+  }
   function activateViewerFrame(url,title){
     for(const cached of cashierFrames.values())cached.hidden=true;
+    if(warehouseFrame)warehouseFrame.hidden=true;
+    if(C.warehouseUrl&&url===C.warehouseUrl){
+      baseFrame.hidden=true;
+      frame=warehouseFrameFor();
+      frame.hidden=false;
+      if(frame.getAttribute('src')===url)hideViewerLoading();
+      else{showViewerLoading('Memuat '+title+'…');frame.src=url;}
+      return;
+    }
     const outlet=cashierOutletForUrl(url);
     if(outlet){
       baseFrame.hidden=true;
@@ -674,12 +706,13 @@
       kasir:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M7 7h10M7 11h4m3 0h3M7 15h3m3 0h4M7 18h10"/></svg>',
       owner:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-5 3.4-7 8-7s7.2 2 8 7M18 5l2-2m-14 2L4 3"/></svg>',
       investor:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5 10V5m5 15v-7m5 7V8"/><path d="M3 20h18"/></svg>',
+      warehouse:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-9h10v9M7 16.5h10"/></svg>',
       finance:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM3 10h18M7 15h4"/></svg>',
       hr:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 20c.6-4 2.6-6 6-6s5.4 2 6 6m0-5c3 0 5 1.5 6 5"/></svg>'
     };return icons[type]||icons.kasir;
   }
   function cardIcon(type){return '<span class="badge role-mini">'+roleIcon(type)+'</span>';}
-  function home(push=true){currentScreen='home';setHero();panel.innerHTML=`<div class="home-intro"><div class="home-kicker">WILLS WORKSPACE</div><h2>Selamat datang di Wills.</h2><p>Satu akses untuk seluruh operasional bisnis.</p></div><div class="home-label">Pilih layanan</div><div class="role-grid"><button class="role-card" data-action="kasir"><div class="role-icon">${roleIcon('kasir')}</div><b>Kasir</b><span>Transaksi dan operasional harian outlet.</span></button><button class="role-card" data-action="finance"><div class="role-icon">${roleIcon('finance')}</div><b>Finance</b><span>Arus kas & rekonsiliasi.</span></button><button class="role-card" data-action="hr"><div class="role-icon">${roleIcon('hr')}</div><b>HR</b><span>Tim, jadwal & payroll.</span></button><button class="role-card" data-action="investor"><div class="role-icon">${roleIcon('investor')}</div><b>Investor</b><span>Dashboard dan laporan investor.</span></button><button class="role-card" data-action="owner"><div class="role-icon">${roleIcon('owner')}</div><b>Owner</b><span>Monitoring dan kontrol seluruh cabang.</span></button></div>`;if(push)pushLauncherState('home')}
+  function home(push=true){currentScreen='home';setHero();panel.innerHTML=`<div class="home-intro"><div class="home-kicker">WILLS WORKSPACE</div><h2>Selamat datang di Wills.</h2><p>Satu akses untuk seluruh operasional bisnis.</p></div><div class="home-label">Pilih layanan</div><div class="role-grid"><button class="role-card" data-action="kasir"><div class="role-icon">${roleIcon('kasir')}</div><b>Kasir</b><span>Transaksi dan operasional harian outlet.</span></button><button class="role-card" data-action="warehouse"><div class="role-icon">${roleIcon('warehouse')}</div><b>Warehouse</b><span>Stok, surat jalan & packing.</span></button><button class="role-card" data-action="finance"><div class="role-icon">${roleIcon('finance')}</div><b>Finance</b><span>Arus kas & rekonsiliasi.</span></button><button class="role-card" data-action="hr"><div class="role-icon">${roleIcon('hr')}</div><b>HR</b><span>Tim, jadwal & payroll.</span></button><button class="role-card" data-action="investor"><div class="role-icon">${roleIcon('investor')}</div><b>Investor</b><span>Dashboard dan laporan investor.</span></button><button class="role-card" data-action="owner"><div class="role-icon">${roleIcon('owner')}</div><b>Owner</b><span>Monitoring dan kontrol seluruh cabang.</span></button></div>`;if(push)pushLauncherState('home')}
   const AREA_NAMES=Object.freeze({purwakarta:'Purwakarta',cikampek:'Cikampek'});
   const inArea=(o,key)=>String(o.region||'').toLowerCase()===key;
   const areaCount=key=>C.outlets.filter(o=>inArea(o,key)).length;
@@ -797,6 +830,7 @@
   }
   function ownerAll(){if(!C.ownerAllOutletUrl){panel.insertAdjacentHTML('beforeend','<div class="note warn">Portal Owner All Outlet belum dihubungkan.</div>');return}openViewer(C.ownerAllOutletUrl,'Owner • All Outlet',C.outlets.length+' Outlet • Wills Coffee')}
   function openCentral(section){const base=section==='hr'?C.masterBase:(C.masterBase||C.ownerAllOutletUrl);if(!base){panel.insertAdjacentHTML('beforeend','<div class="note warn">URL Master Core belum diisi di config.js.</div>');return}openViewer(centralRoute(section),section==='finance'?'Finance Wills':'HR Wills',section==='finance'?'Finance Center • Semua Outlet':'HR Center • Semua Outlet')}
+  function openWarehouse(){if(!C.warehouseUrl){panel.insertAdjacentHTML('beforeend','<div class="note warn">Alamat Warehouse belum diisi di config.js.</div>');return}openViewer(C.warehouseUrl,'Warehouse','Stok, surat jalan & packing')}
   function allOutlet(){if(!C.investor1AllOutletUrl){panel.insertAdjacentHTML('beforeend','<div class="note warn">Portal Laporan All Outlet belum dihubungkan.</div>');return}openViewer(C.investor1AllOutletUrl,'Investor 1 • All Outlet','8 outlet • Purwakarta & Cikampek')}
 
   panel.addEventListener('click',e=>{
@@ -806,6 +840,7 @@
     if(a==='owner')return ownerHome();
     if(b.dataset.region)return outletList('kasir',true,b.dataset.region);
     if(b.dataset.ownerRegion)return outletList('owner',true,b.dataset.ownerRegion);
+    if(a==='warehouse')return openWarehouse();
     if(a==='finance'||a==='hr')return openCentral(a);
     if(a==='investor')return investorHome();
     if(a==='investor1')return investor1();
@@ -865,6 +900,7 @@
     openViewer(route(previousCashier,'kasir'),'Kasir • '+previousCashier.name,previousCashier.code+' • Wills Coffee');
   }else if(section==='kasir')areaList(false);
   else if(section==='owner')ownerHome(false);
+  else if(section==='warehouse'){home(false);openWarehouse()}
   else if(section==='finance'||section==='hr')openCentral(section);
   else if(section==='investor')investorHome(false);
   else home(false);

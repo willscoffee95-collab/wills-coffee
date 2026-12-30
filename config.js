@@ -8,6 +8,9 @@ window.WILLS_CONFIG = Object.freeze({
   // Portal Owner All Outlet — tetap terpisah.
   ownerAllOutletUrl: 'https://script.google.com/macros/s/AKfycbx6RHzh1nJz7BxZeyeaaGyqwFEQ_xeIu8VpLgiUzv3yodfaQcfl73JqyjPxtXZ1S43a9Q/exec',
 
+  // Aplikasi Warehouse (stok, surat jalan, packing). Masuk dengan kata sandi warehouse.
+  warehouseUrl: 'https://willscoffee95-collab.github.io/wills-warehouse/',
+
   outlets: Object.freeze([
     Object.freeze({id:"rb", name:"Pasar Rebo", code:"RB", displayCode:"RB", region:"Purwakarta", base:"https://script.google.com/macros/s/AKfycbwbT9bXoVNVpCrI93otlDLwrrNxPjoEtn6KrNccVw3v88NTZdSbhUNJ8_cQHhoMxvLm/exec"}),
     Object.freeze({id:"upi", name:"UPI", code:"UPI", displayCode:"UPI", region:"Purwakarta", base:"https://script.google.com/macros/s/AKfycbyQZ6JoFARl23P0V6r0nXclX71tWBkl8dn90cg7deOS0QuDO9XVAlUo6tsXwcWPXyMXmw/exec"}),
